@@ -1,0 +1,23 @@
+[
+{
+  "modid": "kyumarket",
+  "name": "Kyu Market",
+  "description": "Example placeholder mod.",
+  "version": "0.1",
+  "mcversion": "1.12.2",
+  "url": "",
+  "updateUrl": "",
+  "authorList": ["Kyu"],
+  "credits": "The Forge and FML guys, for making this example",
+  "logoFile": "",
+  "screenshots": [],
+  "dependencies": [
+    {
+      "modid": "kyucore",
+      "mandatory": true,
+      "versionRange": "[0.1.1,)",
+      "ordering": "BEFORE"
+    }
+  ]
+}
+]
