@@ -1,28 +1,22 @@
 package com.kyu.kyumarket;
 
 import com.kyu.kyucore.data.Data;
-import com.kyu.kyucore.data.DataManager;
-import com.kyu.kyumarket.commands.AddCategory;
-import com.kyu.kyumarket.commands.AddItem;
-import com.kyu.kyumarket.data.DataMarket;
-import net.minecraft.init.Blocks;
-import net.minecraft.util.text.TextComponentString;
-import net.minecraftforge.fml.common.FMLCommonHandler;
+import com.kyu.kyumarket.commands.*;
+import com.kyu.kyumarket.market.DataMarket;
+import com.kyu.kyumarket.network.PacketRegister;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.Mod.EventHandler;
-import net.minecraftforge.fml.common.event.FMLInitializationEvent;
-import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
-import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
+import net.minecraftforge.fml.common.event.*;
+import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import org.apache.logging.log4j.Logger;
 
-@Mod(modid = KyuMarket.MODID, name = KyuMarket.NAME, version = KyuMarket.VERSION,
-        dependencies = "required-before:kyucore@[0.1.0,)"
-)
+@Mod(modid = KyuMarket.MODID, name = KyuMarket.NAME, version = KyuMarket.VERSION)
 public class KyuMarket
 {
     public static final String MODID = "kyumarket";
     public static final String NAME = "Kyu Market";
     public static final String VERSION = "0.1";
+    public static final SimpleNetworkWrapper NETWORK = new SimpleNetworkWrapper(MODID);
     public static Data data;
     public static DataMarket dataMarket;
 
@@ -36,13 +30,13 @@ public class KyuMarket
 
     @EventHandler
     public void init(FMLInitializationEvent event){
-        data = DataManager.newData(MODID);
-        dataMarket = new DataMarket();
     }
 
     @EventHandler
     public void serverStarting(FMLServerStartingEvent event){
+        PacketRegister.register();
         event.registerServerCommand(new AddItem());
         event.registerServerCommand(new AddCategory());
+        event.registerServerCommand(new BuyItemCommand());
     }
 }

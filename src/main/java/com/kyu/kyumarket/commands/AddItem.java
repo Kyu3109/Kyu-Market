@@ -1,7 +1,7 @@
 package com.kyu.kyumarket.commands;
 
 import com.kyu.kyumarket.KyuMarket;
-import com.kyu.kyumarket.data.DataMarket;
+import com.kyu.kyumarket.market.DataMarket;
 import net.minecraft.command.CommandBase;
 import net.minecraft.command.CommandException;
 import net.minecraft.command.ICommandSender;

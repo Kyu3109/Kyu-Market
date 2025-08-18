@@ -12,12 +12,7 @@
   "logoFile": "",
   "screenshots": [],
   "dependencies": [
-    {
-      "modid": "kyucore",
-      "mandatory": true,
-      "versionRange": "[0.1.1,)",
-      "ordering": "BEFORE"
-    }
+    "required-before:kyucore@[0.2,)"
   ]
 }
 ]
